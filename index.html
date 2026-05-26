@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Listing Lab — Streetwear Resale Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top-bar">
+      <div class="brand-mark">
+        <span class="logo-icon" aria-hidden="true">◆</span>
+        <div>
+          <h1>Listing Lab</h1>
+          <p class="tagline">Hype &amp; streetwear resale copy</p>
+        </div>
+      </div>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+        <span class="theme-icon theme-icon-sun" aria-hidden="true">☀</span>
+        <span class="theme-icon theme-icon-moon" aria-hidden="true">☾</span>
+      </button>
+    </header>
+
+    <main class="layout">
+      <section class="panel panel-form">
+        <h2 class="panel-title">Item details</h2>
+        <form id="listing-form">
+          <div class="field">
+            <label for="product-image">Product image</label>
+            <div class="upload-zone" id="upload-zone">
+              <input type="file" id="product-image" accept="image/*" hidden>
+              <div class="upload-placeholder" id="upload-placeholder">
+                <span class="upload-icon" aria-hidden="true">↑</span>
+                <span class="upload-text">Drop image here or <strong>browse</strong></span>
+                <span class="upload-hint">PNG, JPG — for your reference while listing</span>
+              </div>
+              <img class="image-preview hidden" id="image-preview" alt="Product preview">
+              <button type="button" class="btn-remove-image hidden" id="remove-image" aria-label="Remove image">×</button>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="brand">Brand</label>
+              <input
+                type="text"
+                id="brand"
+                name="brand"
+                placeholder="Type any brand (e.g. VALE, Who Decides War, Balenciaga)"
+                required
+                list="brand-suggestions"
+                autocomplete="off"
+                inputmode="text"
+              >
+              <datalist id="brand-suggestions">
+                <option value="Supreme">
+                <option value="Hellstar">
+                <option value="Denim Tears">
+                <option value="Sp5der">
+                <option value="Chrome Hearts">
+                <option value="Gallery Dept">
+                <option value="Who Decides War">
+                <option value="Warren Lotas">
+                <option value="Fear of God">
+                <option value="Fear of God Essentials">
+                <option value="Amiri">
+                <option value="Balenciaga">
+                <option value="Rick Owens">
+                <option value="Louis Vuitton">
+                <option value="Dior">
+                <option value="Gucci">
+                <option value="Prada">
+                <option value="Vale">
+                <option value="Valabasas">
+                <option value="Represent">
+                <option value="Ksubi">
+                <option value="Nike">
+                <option value="Jordan">
+                <option value="Adidas">
+                <option value="Yeezy">
+                <option value="Off-White">
+                <option value="Stüssy">
+                <option value="Palace">
+                <option value="Travis Scott">
+                <option value="Carhartt WIP">
+                <option value="Arc'teryx">
+                <option value="New Balance">
+              </datalist>
+            </div>
+            <div class="field">
+              <label for="item-type">Item type</label>
+              <select id="item-type" name="item-type" required>
+                <option value="">Choose one...</option>
+                <option value="T-Shirt">T-Shirt / Tee</option>
+                <option value="Hoodie">Hoodie</option>
+                <option value="Crewneck">Crewneck</option>
+                <option value="Jeans">Jeans / Denim</option>
+                <option value="Jacket">Jacket / Outerwear</option>
+                <option value="Sneakers">Sneakers</option>
+                <option value="Cap">Cap / Hat</option>
+                <option value="Shorts">Shorts</option>
+                <option value="Pants">Pants / Trousers</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="size">Size</label>
+              <input type="text" id="size" name="size" placeholder="e.g. M, L, US 10" required>
+            </div>
+            <div class="field">
+              <label for="condition">Condition</label>
+              <select id="condition" name="condition" required>
+                <option value="">Choose one...</option>
+                <option value="New with tags">New with tags (DS)</option>
+                <option value="Like new">Like new (VNDS)</option>
+                <option value="Good">Good (worn lightly)</option>
+                <option value="Fair">Fair (visible wear)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="model">Model / piece</label>
+            <input
+              type="text"
+              id="model"
+              name="model"
+              placeholder="Select a suggestion or type it (e.g. Track, Triple S, Zip Hoodie)"
+              required
+              list="model-suggestions"
+              autocomplete="off"
+            >
+            <datalist id="model-suggestions"></datalist>
+            <p class="field-help">We’ll suggest models based on the brand. If yours isn’t listed, just type it.</p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="platform">Resale platform</label>
+              <select id="platform" name="platform" required>
+                <option value="">Choose one...</option>
+                <option value="Depop">Depop</option>
+                <option value="Grailed">Grailed</option>
+                <option value="eBay">eBay</option>
+                <option value="Instagram">Instagram</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sales-mode">Urgency / marketing mode</label>
+              <select id="sales-mode" name="sales-mode" required>
+                <option value="">Choose one...</option>
+                <option value="Quick Sale">Quick Sale</option>
+                <option value="Market Price">Market Price</option>
+                <option value="Premium Flip">Premium Flip</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">
+            <span>Generate Listing</span>
+          </button>
+        </form>
+      </section>
+
+      <section class="panel panel-output hidden" id="output-section">
+        <h2 class="panel-title">Your listing</h2>
+        <p class="panel-hint">Use copy buttons to paste into Depop, Grailed, eBay, or IG.</p>
+
+        <article class="output-card">
+          <div class="output-header">
+            <h3>Product title</h3>
+            <button type="button" class="btn-copy" data-copy-target="output-title">Copy</button>
+          </div>
+          <div class="output-body" id="output-title"></div>
+          <p class="brand-tier-label" id="output-brand-tier"></p>
+        </article>
+
+        <article class="output-card">
+          <div class="output-header">
+            <h3>Product description</h3>
+            <button type="button" class="btn-copy" data-copy-target="output-description">Copy</button>
+          </div>
+          <div class="output-body multiline" id="output-description"></div>
+        </article>
+
+        <article class="output-card output-card-highlight" id="price-card">
+          <div class="output-header">
+            <h3>Suggested resale price</h3>
+            <button type="button" class="btn-copy" data-copy-target="price-card">Copy</button>
+          </div>
+          <div class="output-body price-display" id="output-price"></div>
+          <div class="output-body price-breakdown">
+            <p id="price-quick"></p>
+            <p id="price-fair"></p>
+            <p id="price-premium"></p>
+          </div>
+          <p class="price-note" id="price-note"></p>
+          <p class="price-warning" id="price-warning">Always check sold comps before posting.</p>
+        </article>
+
+        <article class="output-card">
+          <div class="output-header">
+            <h3>Instagram sales caption</h3>
+            <button type="button" class="btn-copy" data-copy-target="output-caption">Copy</button>
+          </div>
+          <div class="output-body multiline" id="output-caption"></div>
+        </article>
+
+        <article class="output-card output-card-dm">
+          <div class="output-header">
+            <h3>Instagram DM sales pitch</h3>
+            <button type="button" class="btn-copy" data-copy-target="output-dm">Copy</button>
+          </div>
+          <div class="output-body multiline" id="output-dm"></div>
+        </article>
+
+        <p class="toast hidden" id="toast" role="status">Copied to clipboard</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Listing Lab — built for resellers. Run locally with <code>python -m http.server 8000</code></p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
